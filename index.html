@@ -600,6 +600,75 @@
   .copia .sub b { color: var(--frambuesa); }
 
   #zonaImprimir { display: none; }
+  .pedido-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .pedido-cab a { color: var(--frambuesa); font-size: 14px; font-weight: 600; white-space: nowrap; }
+  #pedidoMarco { display: block; width: 100%; height: calc(100dvh - 205px); min-height: 420px; border: 1px solid var(--borde); border-radius: 16px; background: #fff; }
+  .ap-mes { display: flex; align-items: center; justify-content: space-between; background: var(--rosa-suave); border-radius: 14px; padding: 4px; margin-bottom: 14px; }
+  .ap-mes b { color: var(--frambuesa); font-size: 16px; text-transform: capitalize; }
+  .ap-mes button { border: 0; background: var(--blanco); color: var(--frambuesa); width: 42px; height: 38px; border-radius: 11px; font-size: 22px; }
+  .ap-mes.chico { margin: 4px 0 10px; }
+  .ap-lista { padding: 4px 0; }
+  .ap-fila, .ap-reg { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; border-top: 1px solid var(--borde); background: none; padding: 12px 14px; text-align: left; color: inherit; font: inherit; }
+  .ap-fila:first-child, .ap-reg:first-child { border-top: 0; }
+  .ap-fila i { font-style: normal; font-size: 22px; width: 28px; text-align: center; flex: none; }
+  .ap-fila span:not(.ap-flecha) { flex: 1; min-width: 0; }
+  .ap-fila b, .ap-reg b { display: block; font-size: 15px; }
+  .ap-fila small { display: block; font-size: 12.5px; color: var(--gris); margin-top: 2px; }
+  .ap-fila small.ap-falta { color: var(--frambuesa); font-weight: 600; }
+  .ap-flecha { color: var(--gris); font-size: 20px; }
+  .ap-reg { flex-wrap: wrap; gap: 2px 10px; }
+  .ap-reg b { flex: none; }
+  .ap-reg span { flex: 1; font-size: 13px; color: var(--gris); min-width: 0; }
+  .ap-malo { font-style: normal; font-size: 12px; font-weight: 600; color: #fff; background: #b3261e; border-radius: 99px; padding: 2px 8px; }
+  .ap-titulo { color: var(--frambuesa); margin: 0 0 4px; font-size: 18px; }
+  .ap-sub { font-size: 13px; color: var(--gris); margin: 0 0 10px; }
+  .ap-aviso { color: #b3261e; font-size: 14px; font-weight: 600; margin: 0; }
+  .ap-aviso:empty { display: none; }
+  .ap-nev-fila { display: grid; grid-template-columns: 1fr 88px 88px; gap: 8px; align-items: end; border-bottom: 1px dashed var(--borde); margin-bottom: 8px; }
+  .ap-nev-fila b { font-size: 14px; padding-bottom: 22px; }
+  .ap-nev-fila .campo { margin-bottom: 10px; }
+  .ap-nev-fila .campo input { min-width: 0; width: 100%; }
+  .ap-check { display: flex; gap: 12px; align-items: flex-start; padding: 11px 14px; border-top: 1px solid var(--borde); }
+  .ap-check:first-child { border-top: 0; }
+  .ap-check input { width: 22px; height: 22px; flex: none; margin-top: 1px; accent-color: var(--frambuesa); }
+  .ap-check b { display: block; font-size: 14.5px; font-weight: 600; }
+  .ap-check small { display: block; font-size: 12.5px; color: var(--gris); }
+  .ap-pdf { font-family: 'Jost', Arial, sans-serif; color: #2b2226; break-after: page; }
+  .ap-pdf:last-child { break-after: auto; }
+  .ap-pdf-cab { display: flex; gap: 6mm; align-items: center; border-bottom: 1.2pt solid #7a2131; padding-bottom: 2mm; margin-bottom: 2mm; }
+  .ap-pdf-rest { font-size: 7pt; letter-spacing: .15em; color: #7a2131; line-height: 1.1; }
+  .ap-pdf-rest b { font-size: 15pt; letter-spacing: .08em; }
+  .ap-pdf-sis { font-size: 7pt; color: #6f5f65; }
+  .ap-pdf-tit h1 { font-size: 12.5pt; margin: 0; color: #7a2131; }
+  .ap-pdf-tit p { font-size: 8pt; margin: 1mm 0 0; color: #4a3f43; }
+  .ap-pdf-datos { display: flex; flex-wrap: wrap; gap: 1mm 9mm; font-size: 8.5pt; margin-bottom: 2.5mm; }
+  .ap-t { width: 100%; border-collapse: collapse; font-size: 7.6pt; table-layout: fixed; }
+  .ap-t th { background: #f3e6ea; color: #4a2a33; font-weight: 600; border: .5pt solid #b9a2aa; padding: .8mm .6mm; text-align: center; line-height: 1.1; }
+  .ap-t th small { font-weight: 400; font-size: 6.5pt; }
+  .ap-t td { border: .5pt solid #b9a2aa; padding: .4mm .8mm; height: 4.35mm; text-align: center; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .ap-t td.ap-dia { font-weight: 600; background: #faf4f6; width: 7mm; }
+  .ap-t th:first-child { width: 7mm; }
+  .ap-t td.ap-texto { text-align: left; white-space: normal; font-size: 6.4pt; line-height: 1.05; }
+  .ap-t th.ap-inc { width: 48mm; }
+  .ap-t td.ap-rojo { color: #b3261e; font-weight: 700; background: #fde8e6; }
+  .ap-t-lista td { height: 7mm; white-space: normal; font-size: 7.4pt; line-height: 1.1; }
+  .ap-t-lista th:first-child { width: auto; }
+  .ap-t-lim { font-size: 6.6pt; }
+  .ap-t-lim th, .ap-t-lim td { padding: .3mm .2mm; }
+  .ap-t-lim th:nth-child(1) { width: 52mm; } .ap-t-lim th:nth-child(2) { width: 20mm; } .ap-t-lim th:nth-child(3) { width: 25mm; }
+  .ap-t-lim td { height: 9mm; white-space: normal; line-height: 1.05; }
+  .ap-t-lim td.ap-zona { text-align: left; }
+  .ap-t-lim td.ap-c { font-size: 9pt; color: #7a2131; font-weight: 700; }
+  .ap-t-lim td.ap-ini { font-size: 6pt; }
+  .ap-pdf-pie { font-size: 7.4pt; color: #4a3f43; margin: 2mm 0 0; line-height: 1.25; }
+  .ap-pdf-aviso { text-align: center; padding: 6mm 10mm; border: 1.5pt solid #7a2131; border-radius: 4mm; }
+  .ap-pdf-rest-l { color: #7a2131; font-size: 11pt; letter-spacing: .1em; font-weight: 600; }
+  .ap-pdf-aviso h1 { font-size: 17pt; color: #7a2131; margin: 3mm 0 1mm; }
+  .ap-pdf-ley { font-size: 8.5pt; color: #6f5f65; margin: 0 0 5mm; }
+  .ap-pdf-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; text-align: left; font-size: 11pt; line-height: 1.4; }
+  .ap-pdf-dos h2 { font-size: 13pt; color: #7a2131; margin: 0; letter-spacing: .08em; }
+  .ap-pdf-dos h3 { font-size: 11pt; margin: 2mm 0; }
+  .ap-pdf-dos p { margin: 0 0 3mm; }
   .inf { font-family: 'Jost', Arial, sans-serif; color: var(--tinta); font-size: 11pt; }
   .inf-marca { font-family: var(--letra); font-size: 8.5pt; letter-spacing: .18em; text-transform: uppercase; color: var(--frambuesa); }
   .inf h1 { font-family: 'Shippori Mincho B1', 'Hiragino Mincho ProN', Georgia, serif; font-weight: 700; font-size: 22pt; margin: 4px 0 2px; color: var(--frambuesa); }
@@ -1075,6 +1144,18 @@
     <h2>Comparar precios</h2>
     <div class="segmento" id="segComp"><button data-sub-comp="buscar" class="activo">Buscar</button><button data-sub-comp="comparaciones">Comparaciones</button><button data-sub-comp="lista">Lista</button></div>
     <div id="compContenido"></div>
+  </section>
+
+  <section class="vista" id="vistaAppcc">
+    <button class="volver" data-volver><span>‹</span> Inicio</button>
+    <h2>APPCC · Sanidad</h2>
+    <div id="appccContenido"></div>
+  </section>
+
+  <section class="vista" id="vistaPedido">
+    <button class="volver" data-volver><span>‹</span> Inicio</button>
+    <div class="pedido-cab"><h2>Pedido</h2><a href="https://mash37.github.io/hinoki-carta/pedido/" target="_blank" rel="noopener">Abrir el enlace ↗</a></div>
+    <iframe id="pedidoMarco" title="Pedido a COMINPORT" allow="web-share; clipboard-write" loading="lazy"></iframe>
   </section>
 
   <section class="vista" id="vistaEquipo">
@@ -4612,6 +4693,8 @@ function abrirMas() {
     acceso('horas', '🕒', 'Horas del mes', 'Informe en PDF para la nómina', vista === 'horas') +
     acceso('fichas', '📋', 'Fichas técnicas', (datos.fichas || []).length ? datos.fichas.length + ' platos con alérgenos' : 'Platos, alérgenos y coste', vista === 'fichas') +
     acceso('organigrama', '🌳', 'Organigrama', organigrama().length + ' puestos · PDF', vista === 'organigrama') +
+    acceso('pedido', '🛒', 'Pedido COMINPORT', 'Productos, total y PDF para el proveedor', vista === 'pedido') +
+    acceso('appcc', '🌡️', 'APPCC · Sanidad', 'Temperaturas, limpieza, anisakis… y PDF', vista === 'appcc') +
     acceso('comparador', '⚖️', 'Comparar precios', comparador().catalogos.length ? comparador().catalogos.map((x) => x.proveedor).join(' · ') : 'Catálogos de tus proveedores', vista === 'comparador') +
     acceso('equipo', '👥', 'Tu equipo', datos.equipo.length + (datos.equipo.length === 1 ? ' persona' : ' personas'), vista === 'equipo') +
     acceso('servicios', '🍽️', 'Servicios y mínimos', franjas().map((f) => f.nombre + ' ' + f.minimo).join(' · ') || 'Sin servicios') +
@@ -4628,10 +4711,10 @@ $('panel').addEventListener('click', (e) => {
   const que = b.dataset.mas;
   if (que === 'servicios') { abrirServicios(); return; }
   if (que === 'tema') { abrirTema(); return; }
-  const navega = ['horas', 'equipo', 'fichas', 'recuento', 'compra', 'fichar', 'ausencias', 'organigrama', 'comparador'].includes(que);
+  const navega = ['horas', 'equipo', 'fichas', 'recuento', 'compra', 'fichar', 'ausencias', 'organigrama', 'comparador', 'pedido', 'appcc'].includes(que);
   cerrarPanel(navega);
   if (que === 'equipo' || que === 'fichar' || que === 'ausencias') { subEquipo = que === 'equipo' ? 'equipo' : que; irA('equipo'); }
-  if (que === 'horas' || que === 'fichas' || que === 'organigrama' || que === 'comparador') irA(que);
+  if (que === 'horas' || que === 'fichas' || que === 'organigrama' || que === 'comparador' || que === 'pedido' || que === 'appcc') irA(que);
   if (que === 'recuento' || que === 'compra') {
     if (!productosActivos().length) { subStock = 'lista'; irA('stock'); avisar('Primero añade los productos'); return; }
     subStock = que === 'compra' ? 'compras' : 'lista';
@@ -6011,6 +6094,405 @@ function imprimirCompComparaciones() {
 let vista = 'inicio';
 // «Atrás» (gesto o botón de Android): cierra la ventana abierta o vuelve al inicio; desde el inicio, sale.
 // El historial nunca guarda más de: inicio → pantalla → ventana. «nivel» = cuántos pasos hay hasta el inicio.
+// ---------- APPCC: las hojas de autocontrol sanitario de Hinoki (carpeta APPCC), rellenas en el móvil e impresas como en papel ----------
+// Diarias (una fila por día del mes), listas (una fila por cada vez que pasa algo), limpieza (zonas × días) y el aviso de anisakis.
+const AP_DESTINOS = ['N1', 'N2', 'N3', 'N4', 'N5', 'N6', 'N7', 'Cámara conservación', 'Cámara frigorífica', 'Arcón -60 °C'];
+const AP_NEVERAS = ['Nevera 1 (N1)', 'Nevera 2 (N2)', 'Nevera 3 (N3)', 'Nevera 4 (N4)', 'Nevera 5 (N5)', 'Nevera 6 (N6)', 'Nevera 7 (N7)'];
+const AP_LIMPIEZA = [
+  ['Barra de sushi, tablas de corte, esterillas y cuchillos', 'Diario (al cierre)', 'Desinfección alimentaria'],
+  ['Hangiri (barreño de madera arroz) y utensilios de shari', 'Diario (tras servicio)', 'Agua caliente + vinagre / secado'],
+  ['Vitrina expositora de sushi (cristales y bandejas)', 'Diario (al cierre)', 'Detergente + desinfectante apto'],
+  ['Mesas de trabajo, fregaderos y grifería de cocina', 'Diario (al cierre)', 'Desengrasante + desinfectante'],
+  ['Tiradores y burletes de Neveras N1–N7 y Cámaras', 'Diario', 'Desinfectante de superficies'],
+  ['Freidoras (cestas, cuba y filtros de campana)', 'Diario / Semanal', 'Desengrasante específico'],
+  ['Suelos de cocina, barra y desagües con rejilla', 'Diario (al cierre)', 'Fregado con desinfectante'],
+  ['Interior Neveras N1 a N4 (baldas, paredes y desagües)', 'Semanal (Lunes)', 'Vaciado, lavado y desinfección'],
+  ['Interior Neveras N5 a N7 (baldas, paredes y desagües)', 'Semanal (Martes)', 'Vaciado, lavado y desinfección'],
+  ['Interior Cámara de Conservación (estanterías y suelos)', 'Semanal (Miércoles)', 'Lavado y desinfección alimentaria'],
+  ['Interior Cámara Frigorífica (estanterías, suelos y puerta)', 'Semanal (Jueves)', 'Lavado y desinfección alimentaria'],
+  ['Arcón -60 °C (limpieza exterior, junta y descongelación prog.)', 'Semanal / Mensual', 'Desinfección / control escarcha'],
+  ['Almacén de secos, estanterías y cubos de basura', 'Semanal (Viernes)', 'Lavado y desinfección'],
+];
+const AP_AVISO_ES = 'En cumplimiento de la legislación sanitaria vigente, RESTAURANTE HINOKI informa a sus clientes de que todos los productos de la pesca y cefalópodos destinados a ser consumidos en crudo o prácticamente en crudo (sushi, sashimi, nigiri, maki, tataki, marinados o similares) han sido previamente sometidos a un tratamiento de congelación a una temperatura igual o inferior a -20 °C durante al menos 24 horas (o -35 °C durante 15 horas) para garantizar la eliminación del parásito Anisakis.\n\nDisponemos de documentación y registros sanitarios que acreditan este tratamiento a disposición de los clientes y de la autoridad sanitaria.\n\nSi tiene alguna consulta o alergia alimentaria, comuníquelo a nuestro personal antes de realizar su pedido.';
+const AP_AVISO_EN = 'In compliance with Spanish food safety regulations (Royal Decree 1021/2022), RESTAURANTE HINOKI informs its guests that all fishery products and cephalopods intended to be consumed raw or almost raw (sushi, sashimi, nigiri, maki, tataki, marinated dishes, etc.) have been previously frozen at a core temperature of -20 °C or lower for at least 24 hours (or -35 °C for 15 hours) to prevent Anisakis parasite risk.\n\nOfficial traceability and freezing records certifying this preventive treatment are available upon request.\n\nPlease inform our staff of any food allergies or dietary requirements before ordering.';
+
+// Campos: tipo temp (con rango), hora, texto, sino, opcion, fecha, fechahora, num. «rango» marca en rojo lo que se sale.
+const apTemp = (k, t, min, max) => ({ k, t, tipo: 'temp', min, max });
+const AP_REGISTROS = [
+  { id: '01a', cod: '01A', titulo: 'Neveras de conservación (N1 a N7)', icono: '🧊', forma: 'diario',
+    sub: 'Control diario de temperaturas de refrigeración (Mañana y Noche) • Rango obligatorio: 0 °C a +4 °C',
+    cab: [['mesAnio', 'Mes / Año'], ['responsable', 'Responsable'], ['verificacion', 'Verificación']],
+    campos: () => apCfg().neveras.flatMap((n, i) => [apTemp('n' + i + 'm', n + ' · Mañana', 0, 4), apTemp('n' + i + 'n', n + ' · Noche', 0, 4)]).concat([{ k: 'inc', t: 'Incidencias / Medida correctora', tipo: 'texto' }, { k: 'firma', t: 'Firma', tipo: 'texto' }]),
+    pie: 'Protocolo: Anotar temperatura en °C en apertura (M) y cierre (N). Si alguna nevera supera +4 °C (o +2 °C en pescado fresco), comprobar cierre de puerta, revisar temperatura interna de los alimentos, trasladar producto a otra nevera operativa y avisar al servicio técnico.' },
+  { id: '01b', cod: '01B', titulo: 'Cámara de conservación', icono: '❄️', forma: 'diario',
+    sub: 'Control diario individualizado de temperatura, estiba y estado higiénico • Rango obligatorio: 0 °C a +4 °C (Pescado fresco: 0 °C a +2 °C)',
+    cab: [['mesAnio', 'Mes / Año'], ['equipo', 'Equipo ID', 'Cámara Conservación'], ['responsable', 'Responsable']],
+    campos: () => [{ k: 'hm', t: 'Hora mañana', tipo: 'hora' }, apTemp('tm', 'Temp. mañana (0 °C a +4 °C)', 0, 4), { k: 'hn', t: 'Hora noche', tipo: 'hora' }, apTemp('tn', 'Temp. noche (0 °C a +4 °C)', 0, 4), { k: 'ok', t: 'Orden, estiba y etiquetado', tipo: 'sino', si: 'OK', no: 'No' }, { k: 'firma', t: 'Firma', tipo: 'texto' }, { k: 'inc', t: 'Incidencias / Desviaciones / Medidas correctoras', tipo: 'texto' }],
+    pie: 'Control específico Cámara de Conservación: Verificar que ningún envase toque directamente el suelo, que el pescado fresco esté en recipientes cerrados con rejilla de drenaje (nunca en cajas de porexpán de transporte) y que los productos listos para consumo estén en niveles superiores a los crudos.' },
+  { id: '01c', cod: '01C', titulo: 'Cámara frigorífica', icono: '🥶', forma: 'diario',
+    sub: 'Control diario individualizado de temperatura, estiba y seguridad', cab: [['mesAnio', 'Mes / Año'], ['consigna', 'Temperatura de consigna (°C)'], ['equipo', 'Equipo ID', 'Cámara Frigorífica'], ['responsable', 'Responsable']],
+    campos: () => { const c = apNumero(apCab('01c').consigna); const max = c == null ? null : c + 2; return [{ k: 'hm', t: 'Hora mañana', tipo: 'hora' }, apTemp('tm', 'Temp. mañana (°C)', null, max), { k: 'hn', t: 'Hora noche', tipo: 'hora' }, apTemp('tn', 'Temp. noche (°C)', null, max), { k: 'ok', t: 'Estiba, burletes y desagüe', tipo: 'sino', si: 'OK', no: 'No' }, { k: 'firma', t: 'Firma', tipo: 'texto' }, { k: 'inc', t: 'Incidencias / Desviaciones / Medidas correctoras', tipo: 'texto' }]; },
+    pie: 'Control específico Cámara Frigorífica: Comprobar diariamente la ausencia de condensación excesiva o goteos del evaporador, el cierre hermético de los burletes, el funcionamiento de la alarma/maneta antipánico interior y la correcta rotación FIFO (primero en entrar, primero en salir).' },
+  { id: '01d', cod: '01D', titulo: 'Arcón de ultracongelación (-60 °C)', icono: '🧊', forma: 'diario',
+    sub: 'Control diario individualizado de ultracongelación • Consigna: -60 °C (Límite crítico sanitario Anisakis: ≤ -20 °C)', cab: [['mesAnio', 'Mes / Año'], ['equipo', 'Equipo ID', 'Arcón -60 °C'], ['responsable', 'Responsable']],
+    campos: () => [{ k: 'hm', t: 'Hora mañana', tipo: 'hora' }, apTemp('tm', 'Temp. mañana (°C)', null, -20), { k: 'hn', t: 'Hora noche', tipo: 'hora' }, apTemp('tn', 'Temp. noche (°C)', null, -20), { k: 'ok', t: 'Cierre tapa / sin escarcha', tipo: 'sino', si: 'OK', no: 'No' }, { k: 'firma', t: 'Firma', tipo: 'texto' }, { k: 'inc', t: 'Incidencias / Desviaciones / Medidas correctoras', tipo: 'texto' }],
+    pie: 'Control específico Arcón -60 °C: Mantener separada y claramente etiquetada la cesta o zona de producto "En tratamiento Anisakis" frente al producto ya apto para consumo. Si la temperatura sube de -20 °C, detener el uso para crudo, verificar el estado sólido del género y avisar al servicio técnico.' },
+  { id: '02', cod: '02', titulo: 'Recepción de mercancías', icono: '🚚', forma: 'lista',
+    sub: 'Verificación de temperatura a la descarga, trazabilidad y certificación de congelación en origen', cab: [['mesAnio', 'Mes / Año'], ['hoja', 'Hoja Nº'], ['responsable', 'Responsable']],
+    campos: () => [{ k: 'fecha', t: 'Fecha', tipo: 'fecha' }, { k: 'proveedor', t: 'Proveedor', tipo: 'texto' }, { k: 'producto', t: 'Producto', tipo: 'texto' }, { k: 'lote', t: 'Lote / Caducidad', tipo: 'texto' }, { k: 'temp', t: 'Temp. recepción (°C)', tipo: 'temp' }, { k: 'destino', t: 'Destino', tipo: 'opcion', opciones: AP_DESTINOS }, { k: 'congelado', t: '¿Congelado de origen?', tipo: 'sino' }, { k: 'certificado', t: '¿Certificado anisakis?', tipo: 'sino' }, { k: 'aceptado', t: '¿Aceptado?', tipo: 'sino' }, { k: 'firma', t: 'Incidencia / Firma', tipo: 'texto' }],
+    pie: 'Criterios de aceptación: Pescado fresco: 0 °C a +2 °C (con hielo). Refrigerados: ≤ +4 °C. Congelados: ≤ -18 °C (sin signos de descongelación ni escarcha excesiva). Si el pescado llega congelado pero NO trae certificado/albarán de congelación ≥ 24 h a -20 °C, debe pasar obligatoriamente al Registro APPCC 03 (Arcón -60 °C) antes de servirse crudo.' },
+  { id: '03', cod: '03', titulo: 'Congelación preventiva (anisakis)', icono: '🐟', forma: 'lista',
+    sub: 'Obligatorio para todo pescado recibido fresco destinado a sushi, sashimi, tataki o marinados (Real Decreto 1021/2022)', cab: [['equipo', 'Equipo', 'Arcón Ultracong. (-60 °C)'], ['minimo', 'Mínimo legal', '≥ 24 h a ≤ -20 °C'], ['responsable', 'Responsable']],
+    campos: () => [{ k: 'especie', t: 'Especie / Corte de pescado', tipo: 'texto' }, { k: 'proveedor', t: 'Proveedor / Nº albarán', tipo: 'texto' }, { k: 'lote', t: 'Lote origen', tipo: 'texto' }, { k: 'entrada', t: 'Entrada (-60 °C)', tipo: 'fechahora' }, apTemp('temp', 'Temp. equipo (°C)', null, -20), { k: 'salida', t: 'Salida (≥ 24 h)', tipo: 'fechahora' }, { k: 'horas', t: 'Horas totales', tipo: 'calculo' }, { k: 'destino', t: 'Destino descongelación', tipo: 'opcion', opciones: AP_DESTINOS.slice(0, 9) }, { k: 'limite', t: 'Fecha límite consumo', tipo: 'fecha' }, { k: 'firma', t: 'Firma', tipo: 'texto' }],
+    pie: 'Protocolo obligatorio: 1) Etiquetar cada pieza/bolsa al entrar con fecha y hora de inicio. 2) Mantener en zona "En tratamiento Anisakis" dentro del Arcón -60 °C al menos 24 horas completas. 3) Descongelar siempre en Cámara de Conservación o Nevera N1–N7 (0 °C a +4 °C) sobre rejilla de drenaje, nunca a temperatura ambiente ni bajo agua.' },
+  { id: '04', cod: '04', titulo: 'pH del arroz de sushi (shari)', icono: '🍚', forma: 'lista',
+    sub: 'Verificación de acidificación para mantenimiento seguro fuera de frío durante el servicio • Límite crítico: pH ≤ 4,5', cab: [['mesAnio', 'Mes / Año'], ['calibrado', 'pH-metro calibrado (Sí / No)'], ['responsable', 'Responsable']],
+    campos: () => [{ k: 'fecha', t: 'Fecha', tipo: 'fecha' }, { k: 'turno', t: 'Turno', tipo: 'opcion', opciones: ['Comida', 'Cena'] }, { k: 'hora', t: 'Hora elaboración', tipo: 'hora' }, { k: 'ph', t: 'pH inicial (≤ 4,5)', tipo: 'num', max: 4.5 }, { k: 'phFinal', t: '¿Ajuste vinagre? (pH final)', tipo: 'num', max: 4.5 }, { k: 'limite', t: 'Hora límite de uso', tipo: 'hora' }, { k: 'descarte', t: 'Descarte sobrante al cierre', tipo: 'sino' }, { k: 'obs', t: 'Observaciones / Medida correctora', tipo: 'texto' }, { k: 'firma', t: 'Firma', tipo: 'texto' }],
+    pie: 'Seguridad alimentaria del Shari: Para evitar el crecimiento de Bacillus cereus cuando el arroz cocido se mantiene a temperatura ambiente en barra, su pH tras mezclar con el aderezo de vinagre debe ser igual o inferior a 4,5 (ideal 4,1 – 4,3). Si supera 4,5, añadir más aderezo y volver a medir antes de servir. Todo el arroz sobrante debe desecharse al finalizar el turno/día (nunca reutilizar al día siguiente).' },
+  { id: '05', cod: '05', titulo: 'Aceite de fritura (compuestos polares)', icono: '🍤', forma: 'lista',
+    sub: 'Control de calidad del aceite en freidoras (tempura, gyozas, tonkatsu) • Límite máximo legal: ≤ 25 % Compuestos Polares', cab: [['mesAnio', 'Mes / Año'], ['metodo', 'Método medición', 'Tester / Tiras'], ['responsable', 'Responsable']],
+    campos: () => [{ k: 'fecha', t: 'Fecha', tipo: 'fecha' }, { k: 'freidora', t: 'Freidora', tipo: 'opcion', opciones: ['Tempura', 'General'] }, { k: 'aceite', t: 'Tipo de aceite', tipo: 'texto' }, { k: 'polares', t: '% Compuestos polares (≤ 25 %)', tipo: 'num', max: 24.99 }, { k: 'filtrado', t: '¿Filtrado?', tipo: 'sino' }, { k: 'cambio', t: '¿Cambio total aceite?', tipo: 'sino' }, { k: 'albaran', t: 'Albarán retirada aceite usado (gestor)', tipo: 'texto' }, { k: 'obs', t: 'Observaciones / Medida correctora', tipo: 'texto' }, { k: 'firma', t: 'Firma', tipo: 'texto' }],
+    pie: 'Normativa de aceites de fritura (RD 308/1983): Medir los compuestos polares regularmente (mínimo semanal o cada 3–4 servicios intensivos) con el aceite caliente. Si el resultado alcanza o supera el 25 % (o si presenta humo excesivo, espuma persistente u olor rancio), renovar la totalidad del aceite y limpiar la cuba. Conservar los albaranes del gestor autorizado de residuos.' },
+  { id: '06', cod: '06', titulo: 'Plan de limpieza y desinfección (L+D)', icono: '🧽', forma: 'limpieza',
+    sub: 'Verificación diaria, semanal y mensual de higiene • Marcar con ✓ tras ejecutar y firmar al pie', cab: [['mesAnio', 'Mes / Año'], ['homologados', 'Productos homologados', 'Sí'], ['responsable', 'Responsable']],
+    pie: 'Instrucciones L+D: Usar exclusivamente detergentes y desinfectantes con registro HA (Higiene Alimentaria) respetando tiempos de contacto y aclarado con agua potable. Nunca mezclar lejía con amoniaco o productos ácidos. Guardar los útiles de limpieza en armario cerrado separado de alimentos.' },
+  { id: '07', cod: '07', titulo: 'Control integral de plagas (DDD)', icono: '🪤', forma: 'lista', anual: true,
+    sub: 'Vigilancia preventiva interna (hermeticidad, mosquiteras, desagües) y registro de actuaciones de empresa autorizada', cab: [['anio', 'Año'], ['empresa', 'Empresa DDD'], ['roesb', 'Nº Registro ROESB']],
+    campos: () => [{ k: 'fecha', t: 'Fecha', tipo: 'fecha' }, { k: 'tipo', t: 'Tipo de control', tipo: 'opcion', opciones: ['Interno', 'Empresa'] }, { k: 'zonas', t: 'Zonas revisadas', tipo: 'texto' }, { k: 'barreras', t: 'Estado barreras (mosquiteras/burletes)', tipo: 'texto' }, { k: 'indicios', t: '¿Indicios de plaga?', tipo: 'sino', malo: 'si' }, { k: 'certificado', t: 'Nº certificado / Parte empresa DDD', tipo: 'texto' }, { k: 'acciones', t: 'Acciones realizadas / Medidas correctoras', tipo: 'texto' }, { k: 'firma', t: 'Firma', tipo: 'texto' }],
+    pie: 'Requisitos DDD ante Sanidad: Mantener archivados junto a esta hoja el Contrato vigente con empresa DDD inscrita en el ROESB, el Plano de ubicación de cebos/trampas, los Certificados de servicio de cada visita y las Fichas de Datos de Seguridad (FDS) de los biocidas empleados. En caso de detectar cualquier indicio (excrementos, roeduras, insectos), avisar de inmediato a la empresa de control.' },
+  { id: 'aviso', cod: 'Aviso', titulo: 'Aviso de anisakis para la sala', icono: '📜', forma: 'aviso' },
+];
+let apMes = null, apReg = null;
+
+function appcc() {
+  if (!datos.appcc) datos.appcc = { cfg: {}, dias: {}, listas: {}, limpieza: {}, cab: {} };
+  ['cfg', 'dias', 'listas', 'limpieza', 'cab'].forEach((k) => { if (!datos.appcc[k]) datos.appcc[k] = {}; });
+  return datos.appcc;
+}
+function apCfg() {
+  const c = appcc().cfg;
+  if (!c.neveras) c.neveras = AP_NEVERAS.slice();
+  if (!c.limpieza) c.limpieza = AP_LIMPIEZA.map(([zona, frec, metodo]) => ({ zona, frec, metodo }));
+  if (c.avisoEs == null) c.avisoEs = AP_AVISO_ES;
+  if (c.avisoEn == null) c.avisoEn = AP_AVISO_EN;
+  if (!c.pies) c.pies = {};
+  return c;
+}
+const apHoy = () => claveSemana(new Date());
+const apMesDe = (iso) => iso.slice(0, 7);
+function apMesActual() { if (!apMes) apMes = apMesDe(apHoy()); return apMes; }
+function apNombreMes(m) { const [a, n] = m.split('-'); return MESES[+n - 1] + ' ' + a; }
+const apDiasMes = (m) => new Date(+m.slice(0, 4), +m.slice(5, 7), 0).getDate();
+const apReg_ = (id) => AP_REGISTROS.find((r) => r.id === id);
+function apNumero(v) { if (v == null || v === '') return null; const n = parseFloat(String(v).replace(',', '.').replace('−', '-')); return Number.isFinite(n) ? n : null; }
+const apCifra = (v) => (v == null || v === '' ? '' : String(v).replace('.', ','));
+// Cabecera de la hoja del mes: lo que no se ha escrito este mes se toma del último mes que lo tenga (el responsable no cambia cada mes).
+function apCab(id, mes) {
+  mes = mes || apMesActual();
+  const r = apReg_(id), todas = appcc().cab[id] || {};
+  const clave = r.anual ? mes.slice(0, 4) : mes;
+  const propia = todas[clave] || {};
+  const anteriores = Object.keys(todas).filter((k) => k < clave).sort();
+  const previa = anteriores.length ? todas[anteriores[anteriores.length - 1]] : {};
+  const out = {};
+  (r.cab || []).forEach(([k, , def]) => {
+    if (k === 'mesAnio') out[k] = apNombreMes(mes);
+    else if (k === 'anio') out[k] = mes.slice(0, 4);
+    else out[k] = propia[k] != null ? propia[k] : previa[k] != null ? previa[k] : def || '';
+  });
+  return out;
+}
+function apPie(r) { const p = apCfg().pies[r.id]; return p != null ? p : r.pie || ''; }
+function apFuera(c, v) {
+  const n = apNumero(v);
+  if (n == null) return false;
+  if (c.tipo === 'temp') return (c.min != null && n < c.min) || (c.max != null && n > c.max);
+  if (c.tipo === 'num') return c.max != null && n > c.max;
+  return false;
+}
+function apMalo(c, v) { if (c.tipo === 'sino') return c.malo === 'si' ? v === 'si' : v === 'no'; return apFuera(c, v); }
+function apHoras(f) {
+  if (!f.entrada || !f.salida) return '';
+  const h = (new Date(f.salida) - new Date(f.entrada)) / 3600000;
+  return Number.isFinite(h) && h >= 0 ? Math.round(h * 10) / 10 : '';
+}
+function apValorTxt(c, f) {
+  const v = c.tipo === 'calculo' ? apHoras(f) : f[c.k];
+  if (v == null || v === '') return '';
+  if (c.tipo === 'sino') return v === 'si' ? (c.si || 'Sí') : (c.no || 'No');
+  if (c.tipo === 'fecha') { const [a, m, d] = v.split('-'); return d + '/' + m + '/' + a.slice(2); }
+  if (c.tipo === 'fechahora') { const [fe, h] = v.split('T'); const [a, m, d] = fe.split('-'); return d + '/' + m + ' ' + (h || ''); }
+  if (c.tipo === 'temp') return apCifra(v) + ' °C';
+  return apCifra(v);
+}
+const apDiasDe = (id) => { const a = appcc().dias; if (!a[id]) a[id] = {}; return a[id]; };
+const apListaDe = (id) => { const a = appcc().listas; if (!a[id]) a[id] = []; return a[id]; };
+function apFilasMes(r, mes) {
+  mes = mes || apMesActual();
+  return apListaDe(r.id).filter((f) => { const fe = f.fecha || (f.entrada || '').slice(0, 10); return r.anual ? (fe || '').slice(0, 4) === mes.slice(0, 4) : apMesDe(fe || '') === mes; })
+    .sort((a, b) => String(a.fecha || a.entrada || '').localeCompare(String(b.fecha || b.entrada || '')));
+}
+// Lo que ya está apuntado este mes y lo que se ha salido de rango, para la portada del apartado.
+function apResumen(r) {
+  const mes = apMesActual();
+  if (r.forma === 'aviso') return { txt: 'Para colgar en sala o en la carta', malos: 0 };
+  if (r.forma === 'limpieza') { const l = appcc().limpieza[mes] || {}; const dias = new Set(Object.values(l.marcas || {}).flatMap((x) => Object.keys(x))); return { txt: dias.size ? dias.size + (dias.size === 1 ? ' día con limpieza' : ' días con limpieza') : 'Nada marcado este mes', malos: 0 }; }
+  if (r.forma === 'diario') {
+    const dias = Object.keys(apDiasDe(r.id)).filter((d) => apMesDe(d) === mes);
+    const cs = r.campos();
+    const malos = dias.filter((d) => cs.some((c) => apMalo(c, apDiasDe(r.id)[d][c.k]))).length;
+    const hoy = apDiasDe(r.id)[apHoy()];
+    return { txt: (hoy ? 'Hoy apuntado · ' : mes === apMesDe(apHoy()) ? 'Falta hoy · ' : '') + dias.length + ' de ' + apDiasMes(mes) + ' días', malos, falta: !hoy && mes === apMesDe(apHoy()) };
+  }
+  const filas = apFilasMes(r), cs = r.campos();
+  return { txt: filas.length ? filas.length + (filas.length === 1 ? ' registro' : ' registros') + (r.anual ? ' este año' : ' este mes') : (r.anual ? 'Nada este año' : 'Nada este mes'), malos: filas.filter((f) => cs.some((c) => apMalo(c, f[c.k]))).length };
+}
+
+function pintarAppcc() {
+  const z = $('appccContenido');
+  if (apReg) { pintarApRegistro(z, apReg_(apReg)); return; }
+  const mes = apMesActual();
+  z.innerHTML = '<div class="ap-mes"><button data-ap="mes-ant" aria-label="Mes anterior">‹</button><b>' + apNombreMes(mes) + '</b><button data-ap="mes-sig" aria-label="Mes siguiente">›</button></div>' +
+    '<div class="tarjeta ap-lista">' + AP_REGISTROS.map((r) => { const s = apResumen(r); return '<button class="ap-fila" data-ap="abrir" data-id="' + r.id + '"><i>' + r.icono + '</i><span><b>' + (r.forma === 'aviso' ? '' : r.cod + ' · ') + escapar(r.titulo) + '</b><small' + (s.falta ? ' class="ap-falta"' : '') + '>' + escapar(s.txt) + '</small></span>' + (s.malos ? '<em class="ap-malo">' + s.malos + ' fuera de rango</em>' : '') + '<span class="ap-flecha">›</span></button>'; }).join('') + '</div>' +
+    '<div class="acciones"><button class="btn principal" data-ap="pdf-todo">PDF de todas las hojas de ' + MESES[+mes.slice(5) - 1] + '</button>' +
+    '<button class="btn secundario" data-ap="pdf-blanco">PDF de la carpeta en blanco</button></div>' +
+    '<p class="nota">El PDF sale como las hojas de papel, rellenas con lo apuntado aquí. Se guarda en este móvil y en la copia de seguridad.</p>';
+}
+function pintarApRegistro(z, r) {
+  const mes = apMesActual();
+  let html = '<button class="volver" data-ap="atras"><span>‹</span> APPCC</button><h3 class="ap-titulo">' + r.icono + ' ' + (r.forma === 'aviso' ? '' : 'APPCC ' + r.cod + ' · ') + escapar(r.titulo) + '</h3>';
+  if (r.sub) html += '<p class="ap-sub">' + escapar(r.sub) + '</p>';
+  if (r.forma !== 'aviso') html += '<div class="ap-mes chico"><button data-ap="mes-ant" aria-label="Anterior">‹</button><b>' + (r.anual ? mes.slice(0, 4) : apNombreMes(mes)) + '</b><button data-ap="mes-sig" aria-label="Siguiente">›</button></div>';
+  if (r.forma === 'diario') {
+    const dias = apDiasDe(r.id), cs = r.campos();
+    const lista = Object.keys(dias).filter((d) => apMesDe(d) === mes).sort().reverse();
+    html += '<div class="acciones"><button class="btn principal" data-ap="dia" data-dia="' + (mes === apMesDe(apHoy()) ? apHoy() : mes + '-01') + '">' + (dias[apHoy()] && mes === apMesDe(apHoy()) ? 'Ver lo de hoy' : '+ Apuntar ' + (mes === apMesDe(apHoy()) ? 'hoy' : 'un día')) + '</button></div>' +
+      (lista.length ? '<div class="tarjeta">' + lista.map((d) => { const f = dias[d]; const malos = cs.filter((c) => apMalo(c, f[c.k])); const temps = cs.filter((c) => c.tipo === 'temp' && f[c.k] !== '' && f[c.k] != null); return '<button class="ap-reg" data-ap="dia" data-dia="' + d + '"><b>' + fechaCorta(new Date(d + 'T12:00').getTime()) + '</b><span>' + temps.length + ' temperaturas' + (f.firma ? ' · ' + escapar(f.firma) : '') + '</span>' + (malos.length ? '<em class="ap-malo">' + malos.length + ' fuera de rango</em>' : '') + '</button>'; }).join('') + '</div>' : '<p class="vacio">Aún no hay nada apuntado este mes.</p>');
+  } else if (r.forma === 'lista') {
+    const filas = apFilasMes(r), cs = r.campos();
+    html += '<div class="acciones"><button class="btn principal" data-ap="nueva">+ Apuntar</button></div>' +
+      (filas.length ? '<div class="tarjeta">' + filas.map((f) => { const malos = cs.filter((c) => apMalo(c, f[c.k])); return '<button class="ap-reg" data-ap="editar" data-fid="' + f.id + '"><b>' + escapar(apValorTxt(cs[0], f) || '—') + '</b><span>' + escapar(cs.slice(1, 4).map((c) => apValorTxt(c, f)).filter(Boolean).join(' · ')) + '</span>' + (malos.length ? '<em class="ap-malo">' + escapar(malos.map((c) => c.t.replace(/ \(.*\)/, '')).join(', ')) + '</em>' : '') + '</button>'; }).join('') + '</div>' : '<p class="vacio">Aún no hay nada apuntado.</p>');
+  } else if (r.forma === 'limpieza') {
+    html += htmlApLimpiezaDia();
+  } else {
+    const c = apCfg();
+    html += '<label class="campo"><span>Texto en español</span><textarea id="apAvisoEs" rows="10">' + escapar(c.avisoEs) + '</textarea></label>' +
+      '<label class="campo"><span>Texto en inglés</span><textarea id="apAvisoEn" rows="10">' + escapar(c.avisoEn) + '</textarea></label>' +
+      '<div class="acciones"><button class="btn principal" data-ap="guardar-aviso">Guardar texto</button><button class="btn secundario" data-ap="pdf-uno">Imprimir o guardar PDF</button>' +
+      '<button class="btn texto" data-ap="aviso-original">Volver al texto original</button></div>';
+    z.innerHTML = html; return;
+  }
+  html += '<div class="acciones"><button class="btn secundario" data-ap="pdf-uno">Imprimir o guardar PDF de esta hoja</button>' +
+    '<button class="btn secundario" data-ap="cabecera">Datos de la hoja (responsable…)</button>' +
+    (r.id === '01a' ? '<button class="btn secundario" data-ap="neveras">Nombres de las neveras</button>' : '') +
+    (r.id === '06' ? '<button class="btn secundario" data-ap="zonas">Editar zonas de limpieza</button>' : '') +
+    '<button class="btn texto" data-ap="pie">Editar el texto del pie</button></div>';
+  z.innerHTML = html;
+}
+let apDiaLimpieza = null;
+function htmlApLimpiezaDia() {
+  const mes = apMesActual();
+  if (!apDiaLimpieza || apMesDe(apDiaLimpieza) !== mes) apDiaLimpieza = mes === apMesDe(apHoy()) ? apHoy() : mes + '-01';
+  const l = appcc().limpieza[mes] || {}, marcas = l.marcas || {}, d = +apDiaLimpieza.slice(8);
+  return '<label class="campo"><span>Día</span><input type="date" id="apLimDia" value="' + apDiaLimpieza + '" min="' + mes + '-01" max="' + mes + '-' + String(apDiasMes(mes)).padStart(2, '0') + '"></label>' +
+    '<div class="tarjeta">' + apCfg().limpieza.map((z, i) => '<label class="ap-check"><input type="checkbox" data-ap-lim="' + i + '"' + ((marcas[i] || {})[d] ? ' checked' : '') + '><span><b>' + escapar(z.zona) + '</b><small>' + escapar(z.frec) + ' · ' + escapar(z.metodo) + '</small></span></label>').join('') + '</div>' +
+    '<label class="campo"><span>Iniciales / firma del responsable del día</span><input id="apLimFirma" value="' + escapar((l.firmas || {})[d] || '') + '" placeholder="Ej.: MA"></label>';
+}
+function apCampoHtml(c, v) {
+  const id = 'apC_' + c.k, val = v == null ? '' : v;
+  if (c.tipo === 'sino') return '<div class="campo"><span>' + escapar(c.t) + '</span><div class="chips-inc ap-sino" data-campo="' + c.k + '">' + [['si', c.si || 'Sí'], ['no', c.no || 'No']].map(([k, t]) => '<button type="button" data-v="' + k + '"' + (val === k ? ' class="sel"' : '') + '>' + t + '</button>').join('') + '</div></div>';
+  if (c.tipo === 'opcion') return '<label class="campo"><span>' + escapar(c.t) + '</span><select id="' + id + '"><option value="">—</option>' + c.opciones.map((o) => '<option' + (o === val ? ' selected' : '') + '>' + escapar(o) + '</option>').join('') + '</select></label>';
+  if (c.tipo === 'calculo') return '';
+  const tipo = { fecha: 'date', hora: 'time', fechahora: 'datetime-local' }[c.tipo];
+  if (tipo) return '<label class="campo"><span>' + escapar(c.t) + '</span><input id="' + id + '" type="' + tipo + '" value="' + escapar(val) + '"></label>';
+  const num = c.tipo === 'temp' || c.tipo === 'num';
+  return '<label class="campo"><span>' + escapar(c.t) + '</span><input id="' + id + '"' + (num ? ' class="numero" inputmode="text" placeholder="' + (c.tipo === 'temp' ? '°C' : '—') + '"' : ' placeholder="—"') + ' value="' + escapar(apCifra(val)) + '"></label>';
+}
+function apLeerCampos(cs) {
+  const f = {};
+  cs.forEach((c) => {
+    if (c.tipo === 'calculo') return;
+    if (c.tipo === 'sino') { const b = document.querySelector('.ap-sino[data-campo="' + c.k + '"] .sel'); f[c.k] = b ? b.dataset.v : ''; return; }
+    const el = $('apC_' + c.k); if (!el) return;
+    const v = el.value.trim();
+    f[c.k] = (c.tipo === 'temp' || c.tipo === 'num') ? (apNumero(v) == null ? '' : apNumero(v)) : v;
+  });
+  return f;
+}
+function apAvisoRango(cs, f) {
+  const malos = cs.filter((c) => apMalo(c, f[c.k]));
+  return malos.length ? 'Fuera de rango: ' + malos.map((c) => c.t + ' = ' + apValorTxt(c, f)).join(' · ') + '. Apunta la medida correctora.' : '';
+}
+function abrirApDia(r, dia) {
+  const cs = r.campos(), f = apDiasDe(r.id)[dia] || {};
+  const mes = apMesActual();
+  abrirPanel('<h3>' + escapar(r.titulo) + '</h3><p class="sub">APPCC ' + r.cod + '</p>' +
+    '<label class="campo"><span>Día</span><input id="apDia" type="date" value="' + dia + '" min="' + mes + '-01" max="' + mes + '-' + String(apDiasMes(mes)).padStart(2, '0') + '"></label>' +
+    (r.id === '01a' ? '<div class="ap-nev">' + apCfg().neveras.map((n, i) => '<div class="ap-nev-fila"><b>' + escapar(n) + '</b>' + apCampoHtml({ ...cs[i * 2], t: 'Mañana' }, f[cs[i * 2].k]) + apCampoHtml({ ...cs[i * 2 + 1], t: 'Noche' }, f[cs[i * 2 + 1].k]) + '</div>').join('') + '</div>' + cs.slice(-2).map((c) => apCampoHtml(c, f[c.k])).join('')
+      : cs.map((c) => apCampoHtml(c, f[c.k])).join('')) +
+    '<p class="ap-aviso" id="apAviso">' + escapar(apAvisoRango(cs, f)) + '</p>' +
+    '<div class="acciones"><button class="btn principal" data-ap="guardar-dia">Guardar</button><button class="btn secundario" data-accion="cerrar-panel">Cancelar</button>' +
+    (apDiasDe(r.id)[dia] ? '<button class="btn texto" data-ap="borrar-dia">Borrar este día</button>' : '') + '</div>');
+}
+function abrirApFila(r, fid) {
+  const cs = r.campos(), f = fid ? apListaDe(r.id).find((x) => x.id === fid) : { fecha: apMesActual() === apMesDe(apHoy()) ? apHoy() : apMesActual() + '-01' };
+  abrirPanel('<h3>' + escapar(r.titulo) + '</h3><p class="sub">APPCC ' + r.cod + '</p>' + cs.map((c) => apCampoHtml(c, f[c.k])).join('') +
+    '<p class="ap-aviso" id="apAviso">' + escapar(apAvisoRango(cs, f)) + '</p>' +
+    '<div class="acciones"><button class="btn principal" data-ap="guardar-fila" data-fid="' + (fid || '') + '">Guardar</button><button class="btn secundario" data-accion="cerrar-panel">Cancelar</button>' +
+    (fid ? '<button class="btn texto" data-ap="borrar-fila" data-fid="' + fid + '">Borrar</button>' : '') + '</div>');
+}
+function abrirApCabecera(r) {
+  const cab = apCab(r.id);
+  abrirPanel('<h3>Datos de la hoja</h3><p class="sub">APPCC ' + r.cod + ' · ' + (r.anual ? apMesActual().slice(0, 4) : apNombreMes(apMesActual())) + '. Lo que pongas se repite los meses siguientes.</p>' +
+    r.cab.filter(([k]) => k !== 'mesAnio' && k !== 'anio').map(([k, t]) => '<label class="campo"><span>' + escapar(t) + '</span><input id="apCab_' + k + '" value="' + escapar(cab[k]) + '" placeholder="—"></label>').join('') +
+    '<div class="acciones"><button class="btn principal" data-ap="guardar-cab">Guardar</button><button class="btn secundario" data-accion="cerrar-panel">Cancelar</button></div>');
+}
+function abrirApTexto(titulo, sub, valor, accion, filas) {
+  abrirPanel('<h3>' + escapar(titulo) + '</h3><p class="sub">' + escapar(sub) + '</p><label class="campo"><textarea id="apTexto" rows="' + (filas || 6) + '">' + escapar(valor) + '</textarea></label>' +
+    '<div class="acciones"><button class="btn principal" data-ap="' + accion + '">Guardar</button><button class="btn secundario" data-accion="cerrar-panel">Cancelar</button></div>');
+}
+
+$('appccContenido').addEventListener('change', (e) => {
+  if (e.target.id === 'apLimDia' && e.target.value) { apDiaLimpieza = e.target.value; pintarAppcc(); return; }
+  const lim = e.target.dataset.apLim;
+  if (lim != null) {
+    const mes = apMesActual(), l = appcc().limpieza[mes] = appcc().limpieza[mes] || {};
+    l.marcas = l.marcas || {}; l.marcas[lim] = l.marcas[lim] || {};
+    const d = +apDiaLimpieza.slice(8);
+    if (e.target.checked) l.marcas[lim][d] = true; else delete l.marcas[lim][d];
+    guardar();
+  }
+  if (e.target.id === 'apLimFirma') {
+    const mes = apMesActual(), l = appcc().limpieza[mes] = appcc().limpieza[mes] || {};
+    l.firmas = l.firmas || {}; l.firmas[+apDiaLimpieza.slice(8)] = e.target.value.trim(); guardar(); avisar('Firma guardada');
+  }
+});
+function apCambiarMes(n) {
+  const r = apReg ? apReg_(apReg) : null;
+  let [a, m] = apMesActual().split('-').map(Number);
+  if (r && r.anual) a += n; else { m += n; if (m < 1) { m = 12; a--; } if (m > 12) { m = 1; a++; } }
+  apMes = a + '-' + String(m).padStart(2, '0');
+  pintarAppcc();
+}
+function apAccion(b) {
+  const a = b.dataset.ap, r = apReg ? apReg_(apReg) : null;
+  if (a === 'abrir') { apReg = b.dataset.id; pintarAppcc(); window.scrollTo(0, 0); }
+  else if (a === 'atras') { apReg = null; pintarAppcc(); window.scrollTo(0, 0); }
+  else if (a === 'mes-ant') apCambiarMes(-1);
+  else if (a === 'mes-sig') apCambiarMes(1);
+  else if (a === 'dia') abrirApDia(r, b.dataset.dia);
+  else if (a === 'nueva') abrirApFila(r, null);
+  else if (a === 'editar') abrirApFila(r, b.dataset.fid);
+  else if (a === 'cabecera') abrirApCabecera(r);
+  else if (a === 'pie') abrirApTexto('Texto del pie', 'Sale debajo de la tabla en el PDF de la hoja ' + r.cod + '.', apPie(r), 'guardar-pie', 8);
+  else if (a === 'neveras') abrirApTexto('Nombres de las neveras', 'Una por línea. Puedes añadir o quitar neveras.', apCfg().neveras.join('\n'), 'guardar-neveras', 8);
+  else if (a === 'zonas') abrirApTexto('Zonas de limpieza', 'Una por línea: zona | frecuencia | producto o método.', apCfg().limpieza.map((z) => [z.zona, z.frec, z.metodo].join(' | ')).join('\n'), 'guardar-zonas', 14);
+  else if (a === 'pdf-uno') imprimirAppcc([r], false);
+  else if (a === 'pdf-todo') imprimirAppcc(AP_REGISTROS, false);
+  else if (a === 'pdf-blanco') imprimirAppcc(AP_REGISTROS, true);
+  else if (a === 'guardar-aviso') { const c = apCfg(); c.avisoEs = $('apAvisoEs').value.trim(); c.avisoEn = $('apAvisoEn').value.trim(); guardar(); avisar('Texto guardado'); }
+  else if (a === 'aviso-original') { if (!confirm('¿Volver al texto original del aviso?')) return; const c = apCfg(); c.avisoEs = AP_AVISO_ES; c.avisoEn = AP_AVISO_EN; guardar(); pintarAppcc(); }
+  else return false;
+  return true;
+}
+$('appccContenido').addEventListener('click', (e) => { const b = e.target.closest('[data-ap]'); if (b) apAccion(b); });
+$('panel').addEventListener('click', (e) => {
+  const sino = e.target.closest('.ap-sino button');
+  if (sino) { const ya = sino.classList.contains('sel'); sino.parentNode.querySelectorAll('button').forEach((x) => x.classList.remove('sel')); if (!ya) sino.classList.add('sel'); return; }
+  const b = e.target.closest('[data-ap]');
+  if (!b || !apReg) return;
+  const a = b.dataset.ap, r = apReg_(apReg);
+  if (a === 'guardar-dia') {
+    const dia = $('apDia').value;
+    if (!dia) { avisar('Elige el día'); return; }
+    const f = apLeerCampos(r.campos());
+    apDiasDe(r.id)[dia] = f; guardar();
+    const aviso = apAvisoRango(r.campos(), f);
+    cerrarPanel(); pintarAppcc(); avisar(aviso ? 'Guardado. Hay temperaturas fuera de rango' : 'Guardado');
+  } else if (a === 'borrar-dia') {
+    if (!confirm('¿Borrar lo apuntado este día?')) return;
+    delete apDiasDe(r.id)[$('apDia').value]; guardar(); cerrarPanel(); pintarAppcc();
+  } else if (a === 'guardar-fila') {
+    const f = apLeerCampos(r.campos());
+    if (!(f.fecha || f.entrada)) { avisar(r.id === '03' ? 'Pon la fecha y hora de entrada' : 'Pon la fecha'); return; }
+    const lista = apListaDe(r.id), fid = b.dataset.fid;
+    if (fid) Object.assign(lista.find((x) => x.id === fid), f); else lista.push({ id: 'ap' + Date.now().toString(36), ...f });
+    guardar(); cerrarPanel(); pintarAppcc();
+    const aviso = apAvisoRango(r.campos(), f), h = r.id === '03' ? apHoras(f) : '';
+    avisar(aviso ? 'Guardado. Hay valores fuera de rango' : h !== '' && h < 24 ? 'Guardado. Ojo: menos de 24 h en el arcón' : 'Guardado');
+  } else if (a === 'borrar-fila') {
+    if (!confirm('¿Borrar este registro?')) return;
+    const l = appcc().listas; l[r.id] = apListaDe(r.id).filter((x) => x.id !== b.dataset.fid); guardar(); cerrarPanel(); pintarAppcc();
+  } else if (a === 'guardar-cab') {
+    const mes = apMesActual(), clave = r.anual ? mes.slice(0, 4) : mes, c = appcc().cab;
+    c[r.id] = c[r.id] || {}; c[r.id][clave] = {};
+    r.cab.forEach(([k]) => { const el = $('apCab_' + k); if (el) c[r.id][clave][k] = el.value.trim(); });
+    guardar(); cerrarPanel(); avisar('Datos de la hoja guardados');
+  } else if (a === 'guardar-pie') { apCfg().pies[r.id] = $('apTexto').value.trim(); guardar(); cerrarPanel(); avisar('Texto guardado'); }
+  else if (a === 'guardar-neveras') {
+    const ns = $('apTexto').value.split('\n').map((x) => x.trim()).filter(Boolean);
+    if (!ns.length) { avisar('Deja al menos una nevera'); return; }
+    apCfg().neveras = ns; guardar(); cerrarPanel(); pintarAppcc(); avisar('Neveras guardadas');
+  } else if (a === 'guardar-zonas') {
+    const zs = $('apTexto').value.split('\n').map((x) => x.trim()).filter(Boolean).map((x) => { const [zona, frec, metodo] = x.split('|').map((y) => (y || '').trim()); return { zona, frec: frec || '', metodo: metodo || '' }; });
+    if (!zs.length) { avisar('Deja al menos una zona'); return; }
+    if (zs.length !== apCfg().limpieza.length && !confirm('Cambia el número de zonas: las marcas de los meses ya apuntados se quedan por posición. ¿Seguir?')) return;
+    apCfg().limpieza = zs; guardar(); cerrarPanel(); pintarAppcc(); avisar('Zonas guardadas');
+  }
+});
+$('panel').addEventListener('input', (e) => {
+  if (!apReg || !$('apAviso') || !e.target.id.startsWith('apC_')) return;
+  const r = apReg_(apReg), cs = r.campos();
+  $('apAviso').textContent = apAvisoRango(cs, apLeerCampos(cs));
+});
+
+// --- PDF: cada hoja como la de papel (A4 apaisado), rellena con lo apuntado o en blanco ---
+function apCabeceraPdf(r, cab, blanco) {
+  return '<div class="ap-pdf-cab"><div><div class="ap-pdf-rest">RESTAURANTE<br><b>HINOKI</b></div><div class="ap-pdf-sis">Sistema de Autocontrol APPCC</div></div><div class="ap-pdf-tit"><h1>REGISTRO APPCC ' + r.cod + ' — ' + escapar(r.titulo.toUpperCase()) + '</h1><p>' + escapar(r.sub) + '</p></div></div>' +
+    '<div class="ap-pdf-datos">' + r.cab.map(([k, t]) => '<span>' + escapar(t) + ': <b>' + (blanco && k !== 'equipo' && k !== 'minimo' && k !== 'metodo' && k !== 'homologados' ? '______________________' : escapar(cab[k] || '______________________')) + '</b></span>').join('') + '</div>';
+}
+function apHojaPdf(r, mes, blanco) {
+  const cab = apCab(r.id, mes);
+  if (r.forma === 'aviso') {
+    const c = apCfg(), p = (t) => escapar(t).split(/\n\s*\n/).map((x) => '<p>' + x.replace(/\n/g, '<br>') + '</p>').join('');
+    return '<div class="ap-pdf ap-pdf-aviso"><div class="ap-pdf-rest-l">R E S T A U R A N T E &nbsp; H I N O K I</div><h1>INFORMACIÓN OBLIGATORIA AL CONSUMIDOR — ANISAKIS</h1>' +
+      '<p class="ap-pdf-ley">Cumplimiento del Real Decreto 1021/2022, de 13 de diciembre.</p><div class="ap-pdf-dos"><div><h2>ESPAÑOL</h2><h3>AVISO IMPORTANTE:</h3>' + p(c.avisoEs) + '</div><div><h2>ENGLISH</h2><h3>IMPORTANT CONSUMER NOTICE:</h3>' + p(c.avisoEn) + '</div></div>' +
+      '<p class="ap-pdf-pie">RESTAURANTE HINOKI • Documento informativo obligatorio expuesto en sala / carta conforme al Art. 14 del Real Decreto 1021/2022.</p></div>';
+  }
+  let tabla = '';
+  const malo = (c, f) => (c.tipo === 'calculo' ? apHoras(f) !== '' && apHoras(f) < 24 : apMalo(c, f[c.k]));
+  const celda = (c, f) => { const v = f ? apValorTxt(c, f) : ''; return '<td' + (f && malo(c, f) ? ' class="ap-rojo"' : '') + '>' + escapar(v.replace(' °C', '')) + '</td>'; };
+  if (r.forma === 'diario') {
+    const cs = r.campos(), dias = apDiasDe(r.id), n = apDiasMes(mes);
+    if (r.id === '01a') {
+      const nev = apCfg().neveras;
+      tabla = '<table class="ap-t"><thead><tr><th rowspan="2">Día</th>' + nev.map((x) => '<th colspan="2">' + escapar(x) + '<br><small>0 °C a +4 °C</small></th>').join('') + '<th rowspan="2" class="ap-inc">Incidencias / Medida Correctora / Firma</th></tr><tr>' + nev.map(() => '<th>M</th><th>N</th>').join('') + '</tr></thead><tbody>';
+      for (let d = 1; d <= n; d++) { const f = blanco ? null : dias[mes + '-' + String(d).padStart(2, '0')]; tabla += '<tr><td class="ap-dia">' + d + '</td>' + cs.slice(0, nev.length * 2).map((c) => celda(c, f)).join('') + '<td class="ap-texto">' + (f ? escapar([f.inc, f.firma].filter(Boolean).join(' · ')) : '') + '</td></tr>'; }
+    } else {
+      tabla = '<table class="ap-t"><thead><tr><th>Día</th>' + cs.map((c) => '<th' + (c.k === 'inc' ? ' class="ap-inc"' : '') + '>' + escapar(c.t) + '</th>').join('') + '</tr></thead><tbody>';
+      for (let d = 1; d <= n; d++) { const f = blanco ? null : dias[mes + '-' + String(d).padStart(2, '0')]; tabla += '<tr><td class="ap-dia">' + d + '</td>' + cs.map((c) => (c.k === 'inc' ? '<td class="ap-texto">' + (f ? escapar(f.inc || '') : '') + '</td>' : celda(c, f))).join('') + '</tr>'; }
+    }
+    tabla += '</tbody></table>';
+  } else if (r.forma === 'lista') {
+    const cs = r.campos(), filas = blanco ? [] : apFilasMes(r, mes), vacias = Math.max(18 - filas.length, 3);
+    tabla = '<table class="ap-t ap-t-lista"><thead><tr>' + cs.map((c) => '<th>' + escapar(c.t) + '</th>').join('') + '</tr></thead><tbody>' +
+      filas.map((f) => '<tr>' + cs.map((c) => celda(c, f)).join('') + '</tr>').join('') + ('<tr>' + cs.map(() => '<td>&nbsp;</td>').join('') + '</tr>').repeat(vacias) + '</tbody></table>';
+  } else {
+    const zonas = apCfg().limpieza, n = apDiasMes(mes), l = blanco ? {} : appcc().limpieza[mes] || {}, marcas = l.marcas || {}, firmas = l.firmas || {};
+    const dias = Array.from({ length: n }, (_, i) => i + 1);
+    tabla = '<table class="ap-t ap-t-lim"><thead><tr><th class="ap-zona">Zona / Equipo / Utensilio</th><th>Frecuencia</th><th>Producto / Método</th>' + dias.map((d) => '<th>' + d + '</th>').join('') + '</tr></thead><tbody>' +
+      zonas.map((z, i) => '<tr><td class="ap-zona">' + escapar(z.zona) + '</td><td>' + escapar(z.frec) + '</td><td>' + escapar(z.metodo) + '</td>' + dias.map((d) => '<td class="ap-c">' + ((marcas[i] || {})[d] ? '✓' : '') + '</td>').join('') + '</tr>').join('') +
+      '<tr><td colspan="3"><b>Iniciales / Firma del Responsable Diario:</b></td>' + dias.map((d) => '<td class="ap-c ap-ini">' + escapar(firmas[d] || '') + '</td>').join('') + '</tr></tbody></table>';
+  }
+  return '<div class="ap-pdf">' + apCabeceraPdf(r, cab, blanco) + tabla + '<p class="ap-pdf-pie">' + escapar(apPie(r)) + '</p></div>';
+}
+function imprimirAppcc(regs, blanco) {
+  const mes = apMesActual(), zona = $('zonaImprimir');
+  zona.className = 'matriz appcc';
+  zona.innerHTML = regs.map((r) => apHojaPdf(r, mes, blanco)).join('');
+  fuentesListas().then(() => imprimir((regs.length === 1 ? 'APPCC ' + regs[0].cod : 'Carpeta APPCC') + (blanco ? ' en blanco' : ' ' + apNombreMes(mes)) + ' - Hinoki'));
+}
+
 function entrarCapa() {
   const st = history.state || { vista, nivel: 0 };
   history.pushState({ vista: st.vista || vista, nivel: (st.nivel || 0) + 1, capa: true }, '');
@@ -6033,8 +6515,8 @@ function irA(nombre, desdeHistorial) {
   if (nombre !== 'stock') enRecuento = false;
   vista = nombre;
   document.querySelectorAll('.vista').forEach((v) => v.classList.toggle('activa', v.id === 'vista' + nombre[0].toUpperCase() + nombre.slice(1)));
-  document.querySelectorAll('nav button').forEach((b) => b.classList.toggle('activo', b.dataset.ir === nombre || (b.id === 'btnMas' && ['horas', 'equipo', 'fichas', 'organigrama', 'comparador'].includes(nombre))));
-  $('cabecera').hidden = ['inicio', 'equipo', 'horas', 'stock', 'fichas', 'organigrama', 'comparador'].includes(nombre);
+  document.querySelectorAll('nav button').forEach((b) => b.classList.toggle('activo', b.dataset.ir === nombre || (b.id === 'btnMas' && ['horas', 'equipo', 'fichas', 'organigrama', 'comparador', 'pedido', 'appcc'].includes(nombre))));
+  $('cabecera').hidden = ['inicio', 'equipo', 'horas', 'stock', 'fichas', 'organigrama', 'comparador', 'pedido', 'appcc'].includes(nombre);
   $('dias').style.display = nombre === 'rellenar' ? '' : 'none';
   refrescar();
   window.scrollTo(0, 0);
@@ -6057,6 +6539,8 @@ function refrescar() {
   if (vista === 'fichas') { pintarFichas(); return; }
   if (vista === 'organigrama') { pintarOrganigrama(); return; }
   if (vista === 'comparador') { pintarComparador(); return; }
+  if (vista === 'appcc') { pintarAppcc(); return; }
+  if (vista === 'pedido') { if (!$('pedidoMarco').getAttribute('src')) $('pedidoMarco').src = '../hinoki-carta/pedido/'; return; }
   pintarCabecera();
   if (vista === 'rellenar') pintarDia();
   if (vista === 'cuadro') pintarCuadro();
