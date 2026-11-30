@@ -4221,6 +4221,8 @@ async function cartaGeishaDesdePdf(doc, progreso) {
       });
       let sec = null, plato = null, ultimo = '', ultY = 0;
       const platosY = [];
+      // Un nombre con su propio precio en la línea es otro plato, aunque vaya pegado al anterior (los sashimis de 4 piezas, los chirashis).
+      const conPrecio = (y) => mios.some((it) => it.rol === 'precio' && /\d/.test(it.t) && Math.abs(it.y - y) < 3);
       lineas.forEach((l) => {
         const hueco = ultY - l.y;
         let r = l.rol;
@@ -4230,7 +4232,7 @@ async function cartaGeishaDesdePdf(doc, progreso) {
         } else if (r === 'sig') {
           if (plato) plato.signature = true;
         } else if (r === 'nombre') {
-          if (ultimo === 'nombre' && hueco < 18) plato.nombre += ' ' + l.t;
+          if (ultimo === 'nombre' && hueco < 18 && !conPrecio(l.y)) plato.nombre += ' ' + l.t;
           else {
             if (!sec) { sec = { titulo: '', en: '', platos: [] }; pg.secciones.push(sec); }
             plato = { nombre: l.t, detalle: '', descripcion: '', en: '', precio: '', signature: false, foto: '' };
@@ -4252,6 +4254,8 @@ async function cartaGeishaDesdePdf(doc, progreso) {
         const p = platosY.find(([, y]) => Math.abs(y - it.y) < 3);
         if (p) p[0].precio = it.t.replace(/€\s*/, '').trim();
       });
+      // El aviso de alérgenos (código QR en español e inglés) no es un plato.
+      pg.secciones = pg.secciones.filter((s) => !/al[ée]rgenos/i.test(s.titulo));
       pg.secciones.forEach((s) => {
         const conocida = secciones.get(sinEspacios(s.titulo));
         if (conocida) { s.titulo = conocida.titulo; s.en = conocida.en || ''; } else s.titulo = conFrase(s.titulo);
