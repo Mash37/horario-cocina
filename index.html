@@ -4663,7 +4663,7 @@ function soportePendiente(ahora = new Date()) {
   return !datos.ultimoEnvioSoporte || datos.ultimoEnvioSoporte < avisoSoporteDomingo(domingo).getTime();
 }
 let enviandoSoporte = false;
-async function enviarCopiaSoporte() {
+async function enviarCopiaSoporte(callada = false) {
   if (enviandoSoporte) return;
   enviandoSoporte = true;
   pintarAvisoSoporte();
@@ -4675,9 +4675,9 @@ async function enviarCopiaSoporte() {
     if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || 'HTTP ' + r.status);
     datos.ultimoEnvioSoporte = ahora.getTime();
     guardar();
-    avisar('Copia enviada al soporte. ¡Gracias!');
+    if (!callada) avisar('Copia enviada al soporte. ¡Gracias!');
   } catch (e) {
-    avisar(navigator.onLine === false ? 'No hay conexión: prueba cuando tengas internet' : 'No se pudo enviar la copia. Prueba otra vez en un rato');
+    if (!callada) avisar(navigator.onLine === false ? 'No hay conexión: prueba cuando tengas internet' : 'No se pudo enviar la copia. Prueba otra vez en un rato');
   } finally {
     enviandoSoporte = false;
     refrescar();
@@ -4689,7 +4689,7 @@ function pintarAvisoSoporte() {
   $('btnSoporte').disabled = enviandoSoporte;
   $('btnSoporte').textContent = enviandoSoporte ? 'Enviando…' : 'Enviar copia al soporte';
 }
-$('btnSoporte').addEventListener('click', enviarCopiaSoporte);
+$('btnSoporte').addEventListener('click', () => enviarCopiaSoporte());
 
 // --- Novedades del soporte: la carta que preparamos se deja en soporte/novedades.json y Mara la pone con un toque desde Inicio ---
 let novedadSoporte = null, novedadOculta = false, poniendoNovedad = false;
@@ -4699,6 +4699,8 @@ async function revisarNovedades() {
     const n = r.ok ? await r.json() : null;
     novedadSoporte = n && n.carta && n.carta.id && n.carta.archivo ? n.carta : null;
   } catch (e) { novedadSoporte = null; }
+  // Las novedades marcadas «auto» se ponen solas al abrir la app, sin que Mara tenga que tocar nada.
+  if (novedadSoporte && novedadSoporte.auto && datos.novedadAplicada !== novedadSoporte.id) { await ponerNovedad(true); return; }
   if (vista === 'inicio') pintarNovedad();
 }
 function pintarNovedad() {
@@ -4709,7 +4711,7 @@ function pintarNovedad() {
   $('btnNovedad').disabled = poniendoNovedad;
   $('btnNovedad').textContent = poniendoNovedad ? 'Poniéndola…' : 'Ponerla';
 }
-async function ponerNovedad() {
+async function ponerNovedad(sola = false) {
   const n = novedadSoporte;
   if (!n || poniendoNovedad) return;
   poniendoNovedad = true;
@@ -4719,6 +4721,8 @@ async function ponerNovedad() {
     if (!c || !c.restaurante || !Array.isArray(c.paginas)) throw new Error('carta no válida');
     await prepararCarta(c);
     const antesMenu = datos.menu, antesFichas = JSON.parse(JSON.stringify(fichas()));
+    // Por si acaso: la carta y las fichas de antes quedan guardadas aparte en el móvil.
+    escribirLocal('horario-cocina-antes-de-novedad', JSON.stringify({ id: n.id, fecha: Date.now(), menu: antesMenu, fichas: antesFichas }));
     if (antesMenu && antesMenu.alergenos != null) c.alergenos = antesMenu.alergenos;
     datos.menu = c;
     const faltan = n.fichas ? fichasHinokiQueFaltan() : [];
@@ -4726,15 +4730,18 @@ async function ponerNovedad() {
     faltan.forEach((f) => fichas().push({ ...JSON.parse(JSON.stringify(f)), id: nuevoId(), actualizada: ahora }));
     datos.novedadAplicada = n.id;
     guardar();
-    ofrecerDeshacer('Carta nueva puesta' + (faltan.length ? ' y ' + faltan.length + ' fichas añadidas' : ''), () => { datos.menu = antesMenu; datos.fichas = antesFichas; delete datos.novedadAplicada; });
+    if (sola) avisar('Carta nueva de Hinoki puesta ✔');
+    else ofrecerDeshacer('Carta nueva puesta' + (faltan.length ? ' y ' + faltan.length + ' fichas añadidas' : ''), () => { datos.menu = antesMenu; datos.fichas = antesFichas; delete datos.novedadAplicada; });
   } catch (e) {
-    avisar(navigator.onLine === false ? 'No hay conexión: prueba cuando tengas internet' : 'No se pudo poner la carta. Prueba otra vez en un rato');
+    if (!sola) avisar(navigator.onLine === false ? 'No hay conexión: prueba cuando tengas internet' : 'No se pudo poner la carta. Prueba otra vez en un rato');
   } finally {
     poniendoNovedad = false;
     refrescar();
   }
+  // El soporte recibe la copia para comprobar que la carta quedó bien.
+  if (sola && datos.novedadAplicada === n.id && SOPORTE_URL) enviarCopiaSoporte(true);
 }
-$('btnNovedad').addEventListener('click', ponerNovedad);
+$('btnNovedad').addEventListener('click', () => ponerNovedad());
 $('btnNovedadNo').addEventListener('click', () => { novedadOculta = true; pintarNovedad(); });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') revisarNovedades(); });
 function leerCopia(texto) {
