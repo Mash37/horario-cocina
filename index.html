@@ -1017,6 +1017,12 @@
       <div class="acciones" style="margin-top:12px"><button class="btn principal" id="btnSoporte">Enviar copia al soporte</button></div>
     </div>
 
+    <div class="tarjeta tarjeta-avisos" id="tarjetaNovedad" hidden>
+      <h3 id="novedadTitulo">🎁 Tienes la carta nueva lista</h3>
+      <p class="sub" id="novedadTexto"></p>
+      <div class="acciones" style="margin-top:12px"><button class="btn principal" id="btnNovedad">Ponerla</button><button class="btn texto" id="btnNovedadNo">Ahora no</button></div>
+    </div>
+
     <div class="tarjeta">
       <h3>El servicio de hoy</h3>
       <div class="sub" id="hoySub"></div>
@@ -4684,6 +4690,53 @@ function pintarAvisoSoporte() {
   $('btnSoporte').textContent = enviandoSoporte ? 'Enviando…' : 'Enviar copia al soporte';
 }
 $('btnSoporte').addEventListener('click', enviarCopiaSoporte);
+
+// --- Novedades del soporte: la carta que preparamos se deja en soporte/novedades.json y Mara la pone con un toque desde Inicio ---
+let novedadSoporte = null, novedadOculta = false, poniendoNovedad = false;
+async function revisarNovedades() {
+  try {
+    const r = await fetch('soporte/novedades.json', { cache: 'no-store' });
+    const n = r.ok ? await r.json() : null;
+    novedadSoporte = n && n.carta && n.carta.id && n.carta.archivo ? n.carta : null;
+  } catch (e) { novedadSoporte = null; }
+  if (vista === 'inicio') pintarNovedad();
+}
+function pintarNovedad() {
+  const n = novedadSoporte;
+  $('tarjetaNovedad').hidden = !n || novedadOculta || datos.novedadAplicada === n.id;
+  if (!n) return;
+  $('novedadTexto').textContent = n.texto || '';
+  $('btnNovedad').disabled = poniendoNovedad;
+  $('btnNovedad').textContent = poniendoNovedad ? 'Poniéndola…' : 'Ponerla';
+}
+async function ponerNovedad() {
+  const n = novedadSoporte;
+  if (!n || poniendoNovedad) return;
+  poniendoNovedad = true;
+  pintarNovedad();
+  try {
+    const c = await (await fetch('soporte/' + n.archivo, { cache: 'no-store' })).json();
+    if (!c || !c.restaurante || !Array.isArray(c.paginas)) throw new Error('carta no válida');
+    await prepararCarta(c);
+    const antesMenu = datos.menu, antesFichas = JSON.parse(JSON.stringify(fichas()));
+    if (antesMenu && antesMenu.alergenos != null) c.alergenos = antesMenu.alergenos;
+    datos.menu = c;
+    const faltan = n.fichas ? fichasHinokiQueFaltan() : [];
+    const ahora = Date.now();
+    faltan.forEach((f) => fichas().push({ ...JSON.parse(JSON.stringify(f)), id: nuevoId(), actualizada: ahora }));
+    datos.novedadAplicada = n.id;
+    guardar();
+    ofrecerDeshacer('Carta nueva puesta' + (faltan.length ? ' y ' + faltan.length + ' fichas añadidas' : ''), () => { datos.menu = antesMenu; datos.fichas = antesFichas; delete datos.novedadAplicada; });
+  } catch (e) {
+    avisar(navigator.onLine === false ? 'No hay conexión: prueba cuando tengas internet' : 'No se pudo poner la carta. Prueba otra vez en un rato');
+  } finally {
+    poniendoNovedad = false;
+    refrescar();
+  }
+}
+$('btnNovedad').addEventListener('click', ponerNovedad);
+$('btnNovedadNo').addEventListener('click', () => { novedadOculta = true; pintarNovedad(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') revisarNovedades(); });
 function leerCopia(texto) {
   let obj;
   try { obj = JSON.parse(texto); } catch (e) { return null; }
@@ -6641,7 +6694,7 @@ $('semanaAnterior').addEventListener('click', () => { lunes = sumarDias(lunes, -
 $('semanaSiguiente').addEventListener('click', () => { lunes = sumarDias(lunes, 7); refrescar(); });
 
 function refrescar() {
-  if (vista === 'inicio') { pintarInicio(); pintarFicharInicio(); pintarAvisoSoporte(); return; }
+  if (vista === 'inicio') { pintarInicio(); pintarFicharInicio(); pintarAvisoSoporte(); pintarNovedad(); return; }
   if (vista === 'horas') { pintarHoras(); return; }
   if (vista === 'stock') { pintarStock(); return; }
   if (vista === 'fichas') { pintarFichas(); return; }
@@ -6683,6 +6736,7 @@ window.addEventListener('popstate', (e) => {
 });
 document.addEventListener('click', (e) => { if (e.target.closest('[data-volver]')) irA('inicio'); });
 refrescar();
+revisarNovedades();
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   navigator.serviceWorker.register('sw.js').catch(() => {});
